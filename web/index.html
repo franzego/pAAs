@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple PaaS</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Simple PaaS</h1>
+        <p class="subtitle">Paste a public GitHub URL (<code>main</code> branch) to build with Dockerfile or Railpack, run on Docker, and route via Caddy.</p>
+      </div>
+      <span id="health-pill" class="pill pill-muted">checking...</span>
+    </header>
+
+    <section class="card">
+      <form id="deploy-form" class="deploy-form">
+        <input
+          id="repo-url"
+          type="url"
+          name="repo_url"
+          placeholder="https://github.com/owner/repo"
+          required
+          autocomplete="off"
+        >
+        <button id="deploy-btn" type="submit">Deploy</button>
+      </form>
+      <div class="hint">
+        Try sample:
+        <button type="button" class="link-btn" data-sample="https://github.com/railwayapp-templates/gin">railwayapp-templates/gin</button>
+        ·
+        <button type="button" class="link-btn" data-sample="https://github.com/railwayapp-templates/expressjs">railwayapp-templates/expressjs</button>
+      </div>
+      <p id="form-error" class="error hidden"></p>
+    </section>
+
+    <section id="active-panel" class="card hidden">
+      <div class="meta-bar">
+        <div class="meta-left">
+          <span id="status-badge" class="pill pill-queued">queued</span>
+          <a id="domain-link" class="domain-link hidden" href="#" target="_blank" rel="noopener"></a>
+        </div>
+        <div class="meta-right">
+          <code id="deployment-id" class="muted"></code>
+          <button id="clear-logs-btn" type="button" class="btn-secondary">Clear</button>
+        </div>
+      </div>
+
+      <div id="log-viewer" class="log-viewer" aria-live="polite"></div>
+    </section>
+
+    <section id="history-panel" class="card hidden">
+      <h2>Recent Deployments</h2>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

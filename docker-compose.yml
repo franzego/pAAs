@@ -1,0 +1,35 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: paas-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "127.0.0.1:2019:2019"
+    environment:
+      - CADDY_ADMIN=0.0.0.0:2019
+    command: ["caddy", "run"]
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - paas-net
+
+  buildkit:
+    image: moby/buildkit:latest
+    container_name: paas-buildkit
+    restart: unless-stopped
+    privileged: true
+    volumes:
+      - buildkit_cache:/var/lib/buildkit
+
+networks:
+  paas-net:
+    name: paas-net
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:
+  buildkit_cache:
